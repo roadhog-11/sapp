@@ -1,6 +1,7 @@
 -- SAPP Sprint Script (Double-Tap 'W' + Live Stamina Meter)
 api_version = "1.12.0.0"
--- By: Ro@dhog aka Outlaw aka Mr. EH Dec-2026
+-- By: Ro@dhog (C) Dec-2026 Works with halo PC/CE
+-- Discord = roadhog11  github = github.com/roadhog-11
 -- Configuration
 local SPRINT_SPEED = 1.6        -- Normal movement speed is 1.0
 local NORMAL_SPEED = 1.0
