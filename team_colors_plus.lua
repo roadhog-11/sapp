@@ -29,8 +29,8 @@ api_version = "1.12.0.0"
 
 -- ---------------- CONFIG ----------------
 -- Default color for each team (see color list below)
-local RED_COLOR  = 8    -- red
-local BLUE_COLOR = 10    -- blue
+local RED_COLOR  = 2    -- red
+local BLUE_COLOR = 3    -- blue
 
 -- Let regular players pick their own color in team games?
 local ALLOW_PLAYER_COLORS = true
