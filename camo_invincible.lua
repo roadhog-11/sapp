@@ -2,6 +2,7 @@ api_version = "1.11.0.0"
 -- camo_invincible - By: Ro@dhog (C) Dec 2026 works with sapp halo Combat Evolved and Custom Edition
 -- Gives configurable camo protection against the players that kill camo players at far distances.
 -- This has always been a pet peeve of mine, I made this script to thwart one aspect of cheating.
+-- this version is no longer supported, use headbodyshot.lua instead.
 -- ==========================================
 -- CONFIGURATION
 -- ==========================================
