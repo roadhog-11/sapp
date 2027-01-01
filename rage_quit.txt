@@ -1,5 +1,5 @@
 api_version = "1.12.0.0"
-
+-- (c) 2027 BY: Ro@dhog, Shows funny messages when a player quits in game.
 -- Halo CE SAPP Rage Quit Script
 -- External reasons file + admin reload command
 -- SAPP 10.2.1
