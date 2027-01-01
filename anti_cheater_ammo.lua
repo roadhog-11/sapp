@@ -1,5 +1,6 @@
 -- Anti-Cheater Ammo Punishment By: Ro@dhog (C) Dec 2026 works with sapp halo Combat Evolved and Custom Edition
 -- Halo CE / SAPP 10.2.1
+api_version = "1.12.0.0"
 
 local CONFIG = {
     ADMIN_LEVEL = 4,
