@@ -1,0 +1,122 @@
+api_version = "1.12.0.0"
+
+-- Halo CE SAPP Rage Quit Script
+-- External reasons file + admin reload command
+-- SAPP 10.2.1
+
+local CONFIG = {
+    enabled = true,
+    prefix = "[RAGE QUIT]",
+    announce = true,
+    reasons_file = "sapp/rage_quit_reasons.txt",
+    admin_level = 4
+}
+
+local reasons = {}
+local game_ending = false
+
+-- Read the reasons file into a temporary list.
+-- Only replace the current list after a successful load.
+local function LoadReasons()
+    local file, err = io.open(CONFIG.reasons_file, "r")
+
+    if not file then
+        cprint("[RQ] Cannot open reasons file: " .. tostring(err))
+        return false, "Cannot open reasons file."
+    end
+
+    local new_reasons = {}
+
+    for line in file:lines() do
+        line = line:match("^%s*(.-)%s*$")
+
+        if line ~= "" and not line:match("^#") then
+            new_reasons[#new_reasons + 1] = line
+        end
+    end
+
+    file:close()
+
+    if #new_reasons == 0 then
+        cprint("[RQ] Reasons file is empty.")
+        return false, "Reasons file contains no valid entries."
+    end
+
+    reasons = new_reasons
+
+    cprint("[RQ] Loaded " .. #reasons .. " rage quit reasons.")
+
+    return true, "Loaded " .. #reasons .. " rage quit reasons."
+end
+
+function OnScriptLoad()
+    register_callback(cb.EVENT_LEAVE, "OnPlayerLeave")
+    register_callback(cb.EVENT_GAME_START, "OnGameStart")
+    register_callback(cb.EVENT_GAME_END, "OnGameEnd")
+    register_callback(cb.EVENT_COMMAND, "OnCommand")
+
+    math.randomseed(os.time())
+
+    LoadReasons()
+end
+
+function OnScriptUnload()
+end
+
+function OnGameStart()
+    game_ending = false
+end
+
+function OnGameEnd()
+    game_ending = true
+end
+
+function OnPlayerLeave(PlayerIndex)
+    if not CONFIG.enabled or not CONFIG.announce then
+        return
+    end
+
+    if game_ending or #reasons == 0 then
+        return
+    end
+
+    local name = get_var(PlayerIndex, "$name")
+
+    if not name or name == "" then
+        return
+    end
+
+    local reason = reasons[math.random(#reasons)]
+
+    say_all(CONFIG.prefix .. " " .. name .. " " .. reason)
+end
+
+-- Admin command: /rqreload
+function OnCommand(PlayerIndex, Command, Environment, Password)
+    local cmd = Command:match("^%s*(%S+)")
+
+    if not cmd or cmd:lower() ~= "rqreload" then
+        return true
+    end
+
+    local is_console = tonumber(PlayerIndex) == 0
+
+    if not is_console then
+        local level = tonumber(get_var(PlayerIndex, "$lvl")) or 0
+
+        if level < CONFIG.admin_level then
+            say(PlayerIndex, "[RQ] Access denied. Admin level 4 required.")
+            return false
+        end
+    end
+
+    local success, message = LoadReasons()
+
+    if is_console then
+        cprint("[RQ] " .. message)
+    else
+        say(PlayerIndex, "[RQ] " .. message)
+    end
+
+    return false
+end
